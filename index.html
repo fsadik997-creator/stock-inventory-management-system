@@ -28,24 +28,67 @@
   </div>
   <div class="auth-right">
     <div class="auth-box">
-      <h3>Welcome Back 👋</h3>
-      <p class="sub">Login to your account</p>
-      <div class="alert" id="loginAlert"></div>
-      <form onsubmit="handleLogin(event)">
-        <div class="field">
-          <label>Email Address</label>
-          <input type="email" name="email" placeholder="you@example.com" required>
+
+      <!-- STEP 1: Role Selection -->
+      <div id="loginStep1">
+        <h3>Welcome Back 👋</h3>
+        <p class="sub">Select your role to continue</p>
+        <div class="role-pick-lg">
+          <div class="role-card-lg admin" data-role="admin">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Admin</span>
+          </div>
+          <div class="role-card-lg manager" data-role="manager">
+            <i class="fa-solid fa-warehouse"></i>
+            <span>Store Manager</span>
+          </div>
+          <div class="role-card-lg sales" data-role="sales">
+            <i class="fa-solid fa-cash-register"></i>
+            <span>Sales Staff</span>
+          </div>
+          <div class="role-card-lg supplier" data-role="supplier">
+            <i class="fa-solid fa-truck-fast"></i>
+            <span>Supplier</span>
+          </div>
+          <div class="role-card-lg customer" data-role="customer">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span>Customer</span>
+          </div>
         </div>
-        <div class="field">
-          <label>Password</label>
-          <input type="password" name="password" placeholder="••••••••" required>
-        </div>
-        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</button>
-      </form>
-      <p class="switch">Don't have an account? <a onclick="showRegister()">Create Account</a></p>
-      <div class="admin-hint">
-        <b>Admin Login:</b> fsadik997@gmail.com / Bogura@4321
       </div>
+
+      <!-- STEP 2: Login Form -->
+      <div id="loginStep2" style="display:none">
+        <button type="button" class="back-btn" onclick="backToRoles()">
+          <i class="fa-solid fa-arrow-left"></i> Change Role
+        </button>
+        <div class="role-header">
+          <div class="role-icon" id="selectedRoleIcon"></div>
+          <div>
+            <h3 id="selectedRoleName">Admin</h3>
+            <p class="sub">Sign in to continue</p>
+          </div>
+        </div>
+        <div class="alert" id="loginAlert"></div>
+        <form onsubmit="handleLogin(event)">
+          <input type="hidden" name="role" id="loginRoleInput">
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
+          </button>
+        </form>
+        <p class="switch" id="registerLink">
+          Don't have an account? <a onclick="showRegister()">Create Account</a>
+        </p>
+      </div>
+
     </div>
   </div>
 </div>
@@ -62,6 +105,9 @@
   </div>
   <div class="auth-right">
     <div class="auth-box">
+      <button type="button" class="back-btn" onclick="showLogin()">
+        <i class="fa-solid fa-arrow-left"></i> Back to Login
+      </button>
       <h3>Create Account</h3>
       <p class="sub">Choose your role and register</p>
       <div class="alert" id="regAlert"></div>
@@ -85,7 +131,7 @@
         <div class="field">
           <label>Password</label>
           <input type="password" name="password" placeholder="Min 8 chars, mixed case, number, symbol" required>
-          <small class="hint">Must be 8+ chars with UPPER, lower, number & symbol</small>
+          <small class="hint">8+ chars • uppercase • lowercase • number • symbol</small>
         </div>
         <div class="field">
           <label>Confirm Password</label>
@@ -141,7 +187,6 @@
   </div>
 </div>
 
-<!-- Toast -->
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
