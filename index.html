@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockPro — Stock & Inventory Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div class="auth-screen" id="loginScreen">
+  <div class="auth-left">
+    <div class="auth-brand">
+      <div class="logo"><i class="fa-solid fa-cube"></i></div>
+      <div><h1>StockPro</h1><p>Inventory Management System</p></div>
+    </div>
+    <h2>Smart Inventory,<br>Smarter Business.</h2>
+    <p class="lead">Manage stock, track orders, coordinate suppliers and grow your business — all from one beautiful platform.</p>
+    <div class="auth-features">
+      <div><i class="fa-solid fa-bolt"></i> Real-time stock tracking</div>
+      <div><i class="fa-solid fa-chart-line"></i> Advanced analytics</div>
+      <div><i class="fa-solid fa-users"></i> Multi-role collaboration</div>
+      <div><i class="fa-solid fa-shield-halved"></i> Role-based security</div>
+    </div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-box">
+      <h3>Welcome Back 👋</h3>
+      <p class="sub">Login to your account</p>
+      <div class="alert" id="loginAlert"></div>
+      <form onsubmit="handleLogin(event)">
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</button>
+      </form>
+      <p class="switch">Don't have an account? <a onclick="showRegister()">Create Account</a></p>
+      <div class="admin-hint">
+        <b>Admin Login:</b> fsadik997@gmail.com / Bogura@4321
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ REGISTER ============ -->
+<div class="auth-screen" id="registerScreen" style="display:none">
+  <div class="auth-left reg-left">
+    <div class="auth-brand">
+      <div class="logo"><i class="fa-solid fa-cube"></i></div>
+      <div><h1>StockPro</h1><p>Inventory Management System</p></div>
+    </div>
+    <h2>Join the Platform.</h2>
+    <p class="lead">Create your account as Store Manager, Sales Staff, Supplier or Customer. Start managing inventory in minutes.</p>
+  </div>
+  <div class="auth-right">
+    <div class="auth-box">
+      <h3>Create Account</h3>
+      <p class="sub">Choose your role and register</p>
+      <div class="alert" id="regAlert"></div>
+
+      <div class="role-pick" id="regRolePick">
+        <div class="role-chip" data-role="manager"><i class="fa-solid fa-warehouse"></i><span>Store Manager</span></div>
+        <div class="role-chip" data-role="sales"><i class="fa-solid fa-cash-register"></i><span>Sales Staff</span></div>
+        <div class="role-chip" data-role="supplier"><i class="fa-solid fa-truck-fast"></i><span>Supplier</span></div>
+        <div class="role-chip" data-role="customer"><i class="fa-solid fa-bag-shopping"></i><span>Customer</span></div>
+      </div>
+
+      <form onsubmit="handleRegister(event)">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" name="name" placeholder="John Doe" required minlength="3">
+        </div>
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Min 8 chars, mixed case, number, symbol" required>
+          <small class="hint">Must be 8+ chars with UPPER, lower, number & symbol</small>
+        </div>
+        <div class="field">
+          <label>Confirm Password</label>
+          <input type="password" name="confirm" placeholder="Repeat password" required>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Create Account</button>
+      </form>
+      <p class="switch">Already have an account? <a onclick="showLogin()">Login</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div class="app" id="app">
+  <aside class="sidebar">
+    <div class="sb-brand">
+      <div class="logo"><i class="fa-solid fa-cube"></i></div>
+      <div><h2>StockPro</h2><p>v2.0</p></div>
+    </div>
+    <nav class="sb-menu" id="sbMenu"></nav>
+    <div class="sb-user">
+      <div class="avatar" id="sbAvatar">A</div>
+      <div class="info">
+        <b id="sbName">User</b>
+        <small id="sbRole">Role</small>
+      </div>
+      <button onclick="logout()" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSub">Welcome back</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" onclick="showNotif()"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+        <button class="icon-btn" onclick="showProfile()"><i class="fa-regular fa-user"></i></button>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
